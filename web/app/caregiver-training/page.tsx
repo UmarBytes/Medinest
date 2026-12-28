@@ -1,0 +1,14 @@
+import Link from "next/link";
+import { Ambulance, BriefcaseMedical, HeartHandshake } from "lucide-react";
+import { Hero, Prose } from "@/components/sections";
+import { PairScene, RolePortrait } from "@/components/art";
+import { courses } from "@/lib/content";
+import { site } from "@/lib/site";
+export const metadata = { title: { absolute: `${site.name} Academy` } };
+const art = ["nurse", "caregiver", "therapist", "doctor"];
+export default function Academy() {
+  return <><Hero tone="mint" fill="#fff" title={`${site.name} Academy`} text="Four practical courses that combine online learning with hands-on practice in personal care, mobility support, communication and safety." art={<PairScene className="h-[260px] lg:h-[350px]" />} /><div className="bg-white pb-20"><div className="wrap"><h2 className="h2 text-center">Caregiver Training Programmes in {site.city}</h2><p className="mt-3 text-center text-navy">Professional training to build caregiving and lifesaving skills with confidence</p>
+    <div className="mt-12 grid gap-8 text-center sm:grid-cols-2 lg:grid-cols-4">{courses.map((c, i) => <div key={c.slug} className="flex flex-col items-center"><RolePortrait role={art[i]} className="h-44" /><h3 className="mt-5 max-w-56 font-bold">{c.name}</h3><p className="mt-3 mb-6 max-w-56 flex-1 leading-6 text-soft">{c.line}</p><Link href={`/caregiver-training/${c.slug}`} aria-label={`Learn more about ${c.name}`} className="btn !px-6 !py-3.5">Learn More</Link></div>)}</div>
+    <Prose className="mt-20"><h2>Benefits of Graduating from {site.name} Academy</h2><p>Family caregivers gain confidence to look after a loved one, and people looking for work build the skills to apply as a Care Professional.</p></Prose><div className="mt-6 grid gap-8 text-center sm:grid-cols-3">{[[HeartHandshake, "Care With Confidence", "Learn safe, practical techniques for everyday care."], [BriefcaseMedical, "Professional Opportunities", "Apply to join our network of Care Professionals."], [Ambulance, "Prepared for Emergencies", "Know what to do in the first few minutes."]].map(([I, t, d]) => { const X = I as React.ElementType; return <div key={t as string}><X size={46} strokeWidth={1.4} className="mx-auto text-deep" /><h3 className="mt-4 font-bold">{t as string}</h3><p className="mx-auto mt-3 max-w-72 leading-6 text-soft">{d as string}</p></div>; })}</div>
+    <Prose className="mt-20"><h2>Our Caregiver Trainers</h2><p>Trainers bring real caregiving experience into the classroom.</p><ul><li>Professional caregiving background</li><li>Experience in homes and care facilities</li><li>Clear, hands-on teaching</li></ul><p>Questions about training? Write to <a className="text-link underline" href={`mailto:${site.email}`}>{site.email}</a>, or see our <Link className="text-link underline" href="/jobs">care jobs</Link>.</p></Prose></div></div></>;
+}

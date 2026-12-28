@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree Variable", "Figtree", sans-serif;
+  --color-brand: #32bdc7;
+  --color-head: #28b0bd;
+  --color-deep: #18a3ae;
+  --color-link: #14808a;
+  --color-navy: #22234e;
+  --color-sun: #f8b63c;
+  --color-mist: #f6f6f8;
+  --color-mint: #dbf6f8;
+  --color-chip: #e9f8f9;
+  --color-wave: #cfe9ec;
+  --color-ink: #4a4a4a;
+  --color-soft: #6b6b7e;
+  --shadow-card: 0 4px 10px rgb(0 0 0 / 0.18);
+  --shadow-lite: 0 2px 6px rgb(0 0 0 / 0.1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+  body { @apply bg-mist text-ink font-sans antialiased; }
+  h1, h2, h3, h4 { @apply text-navy; }
+  html:has(dialog[open]) { overflow: hidden; }
+  svg { max-width: 100%; }
+  button, summary, [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-navy); outline-offset: 2px; }
+  header :focus-visible { outline-color: #fff; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1250px] px-5 sm:px-4; }
+  .btn { @apply inline-flex items-center justify-center rounded-full bg-sun px-8 py-[19px] text-[17px] leading-6 font-semibold text-black transition hover:brightness-95; }
+  .h2 { @apply text-[26px] leading-tight font-bold sm:text-[32px] sm:leading-[1.4]; }
+  .chip { @apply inline-flex items-center rounded-full bg-chip px-6 py-3 text-[15px] font-medium text-link transition hover:bg-brand hover:text-white; }
+  .card { @apply rounded-2xl bg-white shadow-card; }
+  .field { @apply mt-1 w-full rounded-sm border border-neutral-500 bg-white px-3 py-2.5 text-base text-navy; }
+  .field[aria-invalid="true"] { @apply border-red-600; }
+  .rates { @apply w-full min-w-[640px] border-collapse text-center text-[15px] text-navy; }
+  .rates th, .rates td { @apply border border-[#cfd8da] px-3 py-3; }
+  .rates thead th { @apply bg-brand font-bold text-white; }
+  .rates thead th.sub { @apply bg-chip font-medium text-navy; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

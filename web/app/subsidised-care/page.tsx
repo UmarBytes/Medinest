@@ -1,0 +1,6 @@
+import Link from "next/link";
+import { Hero, HowItWorks, PersonalCta, Prose } from "@/components/sections";
+import { NurseScene } from "@/components/art";
+import { GetCareButton } from "@/components/ui";
+export const metadata = { title: "Subsidised Home Care" };
+export default function Subsidised() { return <><Hero tone="mint" fill="#fff" title="Subsidised Home Care, Nursing & Therapy" text="Support for families who find the cost of care difficult." art={<NurseScene className="h-[260px] lg:h-[350px]" />}><GetCareButton>Ask an Advisor</GetCareButton></Hero><div className="bg-white pb-20"><Prose className="mx-auto max-w-[860px] px-5"><h2>How subsidised care works</h2><p>Subsidised care depends on the programmes and partners available. Details will be published here once they are confirmed.</p><h2>What may be considered</h2><ul><li>Household income</li><li>Medical need and care assessment</li><li>Support already received</li><li>Referral from a hospital or partner organisation</li></ul><p>Read our guide to <Link className="text-link underline" href="/resources/financial-assistance">financial assistance</Link> for documents to prepare.</p></Prose></div><HowItWorks /><PersonalCta /></>; }

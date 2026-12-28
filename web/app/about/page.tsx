@@ -1,0 +1,11 @@
+import { Award, Eye, Gem, Hand, HeartHandshake, Sprout, Target } from "lucide-react";
+import { Hero, IconGrid, PersonalCta, Prose } from "@/components/sections";
+import { site } from "@/lib/site";
+export const metadata = { title: "Our Story" };
+const values = [[Target, "Purpose First", "We measure our work by the difference it makes to the people receiving care.", "#28b0bd"], [Sprout, "Always Learning", "We ask questions, listen to feedback and improve how we work.", "#4fcf80"], [Eye, "Focus", "We put our energy into the few things that matter most to families.", "#7b8cf8"], [Hand, "Act With Care", "We move quickly when someone needs help, without cutting corners on safety.", "#f0a030"], [HeartHandshake, "Families at Heart", "We earn trust through honest communication and dependable service.", "#ee6075"], [Gem, "Ownership", "We take responsibility for outcomes and put mistakes right.", "#5f7cf0"]] as const;
+export default function About() {
+  return <><Hero tone="mint" fill="#fff" title="Care That Comes Home" text="Helping people live and recover well through personal, holistic care." /><div className="bg-white pb-20"><div className="wrap">
+    <Prose><h2>About {site.name}</h2><p>{site.name} connects families with trained Care Professionals and simple technology, so older adults and people recovering from illness can be cared for at home with dignity.</p><p>Our services cover care assessments, help with activities of daily living, home nursing procedures, and rehabilitation including physiotherapy, occupational therapy and speech therapy.</p><p>We also work with hospitals, clinics and organisations that need dependable care staff.</p><h2>Our Awards</h2></Prose>
+    <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">{[1, 2, 3, 4, 5, 6].map((i) => <div key={i} className="flex h-28 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-neutral-300 text-sm text-soft"><Award aria-hidden />Award logo</div>)}</div>
+    <h2 className="mt-20 text-[28px] font-bold">Our Mission: To help people live and recover well at home.</h2><p className="mt-12 mb-8 font-bold text-navy">We believe in:</p><IconGrid items={values} /></div></div><PersonalCta /></>;
+}

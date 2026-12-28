@@ -1,0 +1,3 @@
+import { Hero, Prose } from "@/components/sections";
+export const metadata = { title: "Policies" };
+export default function Policies() { return <><Hero tone="mint" fill="#fff" title="Policies" text="Draft placeholders. Have these written and approved before launch." /><div className="bg-white pb-20"><Prose className="mx-auto max-w-[820px] px-5"><h2>Privacy and data protection</h2><p>Explain what personal and health information is collected, why it is needed, who can see it and how long it is kept.</p><h2>Terms of service</h2><p>Set out how bookings, payments, changes and cancellations work.</p><h2>Complaints and incidents</h2><p>Describe how a family can raise a concern and how quickly it will be answered.</p></Prose></div></>; }
