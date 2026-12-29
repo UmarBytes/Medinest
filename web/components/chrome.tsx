@@ -81,6 +81,7 @@ export function Header() {
           <div className="flex items-center gap-2.5 text-sm">
             <a href={telHref(site.phones[0])} className="flex h-10 items-center gap-2 rounded-full border border-white px-5 font-bold"><Phone size={18} className="fill-white" />{site.phones[0]}</a>
             <GetCareButton className="h-10 rounded-full bg-white px-5 font-medium text-link hover:bg-mint" />
+            <Link href="/login" className="px-2 font-bold hover:underline">Log in</Link>
             <div className="relative ml-2" onPointerEnter={hover("city")} onPointerLeave={hover(null)}>
               <button aria-expanded={open === "city"} aria-label={`Location: ${site.city}`} onClick={() => setOpen("city")} className="flex items-center gap-3 p-1"><Flag /><ChevronDown size={12} strokeWidth={4} /></button>
               {open === "city" && <div className="absolute top-full right-0 z-10 pt-3"><ul className="w-52 rounded-md bg-white p-2 text-navy shadow-card"><li className="flex justify-between rounded bg-chip px-3 py-2 font-semibold">{site.city}<span className="font-normal">Selected</span></li>{["Karachi", "Islamabad"].map((c) => <li key={c} className="flex justify-between px-3 py-2 text-soft">{c}<span>Coming soon</span></li>)}</ul></div>}
@@ -108,6 +109,7 @@ export function Header() {
             {it.promo && <Link href={it.promo.href} className="block py-2 text-soft">{it.promo.title}</Link>}
             {it.all?.map(([t, h]) => <Link key={t} href={h} className="block py-2 font-semibold">{t}</Link>)}</div></details>)}
         <GetCareButton className="btn mt-5 w-full" />
+        <Link href="/login" className="mt-4 block py-2 text-center font-semibold text-link">Log in</Link>
       </nav>}
     </header>
   );

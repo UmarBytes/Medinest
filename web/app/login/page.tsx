@@ -1,0 +1,15 @@
+import { ActionForm, PasswordField } from "@/components/action-form";
+import { lab } from "@/components/records";
+import { login } from "@/lib/actions";
+import { site, telHref } from "@/lib/site";
+export const metadata = { title: "Log in", robots: { index: false } };
+export default async function Login({ searchParams }: { searchParams: Promise<{ off?: string }> }) {
+  const { off } = await searchParams;
+  return <div className="mx-auto max-w-[480px] px-5 py-16"><div className="card p-6 sm:p-9"><h1 className="text-3xl font-bold">Log in</h1><p className="mt-2">For {site.name} patients, care staff and admins.</p>
+    {off && <p role="alert" className="mt-4 text-red-700">This login is not active. Please contact {site.name}.</p>}
+    <div className="mt-6"><ActionForm action={login} submit="Log in" className="grid gap-4">
+      <label className={lab}>Email<input required name="email" type="email" autoComplete="username" className="field" /></label>
+      <PasswordField label="Password" name="password" autoComplete="current-password" />
+    </ActionForm></div>
+    <p className="mt-6 text-sm">No login yet, or forgot your password? Call <a href={telHref(site.phones[0])} className="whitespace-nowrap text-link underline">{site.phones[0]}</a>.</p></div></div>;
+}

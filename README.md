@@ -2,7 +2,7 @@
 
 Older people and women in Lahore often struggle to get trusted, qualified care at home, especially when illness, surgery or childbirth makes visiting a clinic difficult.
 
-MediNest is a website for arranging home care, nursing and therapy. The enquiry, partner and job application forms save to Supabase and email the team through Resend. CVs and documents are stored privately in Cloudinary. Login and payments are not built yet.
+MediNest is a website for arranging home care, nursing and therapy. The enquiry, partner and job application forms save to Supabase and email the team through Resend. CVs and documents are stored privately in Cloudinary. Admins, care staff and patients log in to see patient records. Payments are not built yet.
 
 ## Pages
 
@@ -15,6 +15,16 @@ MediNest is a website for arranging home care, nursing and therapy. The enquiry,
 - **About, Care Pros, App, Reviews, Partners, Contact, Help and Policies**
 
 The "Get Care Now" enquiry form opens from any page. Layouts adapt to mobile, tablet and desktop.
+
+## Patient records
+
+| Login | Can see | Can change |
+| --- | --- | --- |
+| Admin | All patients, visits and staff | Patients, visits, staff and logins |
+| Nurse, caregiver, therapist, doctor | Patients they have a visit with, and those patients' full history | Findings and advice for their own scheduled visits |
+| Patient | Their own details, last visit and history | Only their password |
+
+The database enforces these rules (`web/supabase/records.sql`). Only an admin can create logins. Records cannot be deleted through the website.
 
 ## Tech stack
 
@@ -31,7 +41,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. For the forms to work, copy `.env.example` to `.env.local`, fill in the keys, and run `supabase/schema.sql` once in the Supabase SQL Editor.
+Open http://localhost:3000. For the forms to work, copy `.env.example` to `.env.local`, fill in the keys, and run `supabase/schema.sql` and then `supabase/records.sql` once in the Supabase SQL Editor. Make the first admin login with `npm run create-admin`.
 
 | Command | What it does |
 | --- | --- |

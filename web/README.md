@@ -18,6 +18,8 @@ Next.js + TypeScript + Tailwind CSS.
 | Website forms: saving and email | `app/api`, `lib/server.ts` |
 | Job application files: allowed types and size | `lib/uploads.ts`, `lib/cloudinary.ts` |
 | Database tables | `supabase/schema.sql` |
+| Patient records: tables and who can see what | `supabase/records.sql` |
+| Login and panels | `app/login`, `app/portal`, `lib/actions.ts`, `lib/session.ts`, `proxy.ts` |
 | Keys (copy `.env.example` to `.env.local`) | `.env.local` |
 
 Before launch: replace the placeholder email, address, partner and award logos, sample reviews,
