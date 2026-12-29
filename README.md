@@ -2,7 +2,7 @@
 
 Older people and women in Lahore often struggle to get trusted, qualified care at home, especially when illness, surgery or childbirth makes visiting a clinic difficult.
 
-MediNest is a website for arranging home care, nursing and therapy. The enquiry and partner forms save to Supabase and email the team through Resend. Login, payments and file uploads are not built yet.
+MediNest is a website for arranging home care, nursing and therapy. The enquiry, partner and job application forms save to Supabase and email the team through Resend. CVs and documents are stored privately in Cloudinary. Login and payments are not built yet.
 
 ## Pages
 

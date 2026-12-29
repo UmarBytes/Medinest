@@ -31,3 +31,20 @@ alter table public.enquiries enable row level security;
 alter table public.partner_requests enable row level security;
 revoke all on public.enquiries, public.partner_requests from anon, authenticated;
 grant select, insert, update, delete on public.enquiries, public.partner_requests to service_role;
+
+-- Job applications. "files" holds the private Cloudinary file ids.
+create table public.applications (
+  id uuid primary key default gen_random_uuid(),
+  request_key text not null unique,
+  role text not null,
+  name text not null,
+  email text not null,
+  phone text not null,
+  experience text not null default '',
+  files text[] not null,
+  status text not null default 'new' check (status in ('new', 'contacted', 'closed')),
+  created_at timestamptz not null default now()
+);
+alter table public.applications enable row level security;
+revoke all on public.applications from anon, authenticated;
+grant select, insert, update, delete on public.applications to service_role;

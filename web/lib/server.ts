@@ -23,14 +23,14 @@ export function phone(v: unknown) {
   return s;
 }
 
-function env(name: string) {
+export function env(name: string) {
   const v = process.env[name];
   if (!v) throw new Error(`${name} is not set in .env.local`);
   return v;
 }
 
 /** Returns false when this request_key was already saved. */
-async function save(table: string, row: Row) {
+export async function save(table: string, row: Row) {
   const r = await fetch(`${env("SUPABASE_URL").replace(/\/+$/, "")}/rest/v1/${table}?on_conflict=request_key&select=id`, {
     method: "POST",
     headers: { apikey: env("SUPABASE_SECRET_KEY"), "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=representation" },
@@ -41,13 +41,13 @@ async function save(table: string, row: Row) {
   return ((await r.json()) as unknown[]).length > 0;
 }
 
-async function notify(subject: string, row: Row) {
+export async function notify(subject: string, row: Row, extra = "") {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: env("EMAIL_FROM"), to: env("ENQUIRY_TO"), reply_to: row.email, subject,
-      text: Object.entries(row).filter(([k]) => k !== "request_key").map(([k, v]) => `${k.replace(/_/g, " ")}: ${Array.isArray(v) ? v.join(", ") : v}`).join("\n"),
+      text: Object.entries(row).filter(([k]) => k !== "request_key").map(([k, v]) => `${k.replace(/_/g, " ")}: ${Array.isArray(v) ? v.join(", ") : v}`).join("\n") + (extra && `\n\n${extra}`),
     }),
     signal: AbortSignal.timeout(10_000),
   });

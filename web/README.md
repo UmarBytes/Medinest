@@ -16,6 +16,7 @@ Next.js + TypeScript + Tailwind CSS.
 | Roles, courses, reviews (samples), FAQs | `lib/content.ts` |
 | Illustrations | `components/art.tsx` |
 | Website forms: saving and email | `app/api`, `lib/server.ts` |
+| Job application files: allowed types and size | `lib/uploads.ts`, `lib/cloudinary.ts` |
 | Database tables | `supabase/schema.sql` |
 | Keys (copy `.env.example` to `.env.local`) | `.env.local` |
 
