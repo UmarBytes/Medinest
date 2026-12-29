@@ -41,7 +41,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. For the forms to work, copy `.env.example` to `.env.local`, fill in the keys, and run `supabase/schema.sql` and then `supabase/records.sql` once in the Supabase SQL Editor. Make the first admin login with `npm run create-admin`.
+Open http://localhost:3000. For the forms to work, copy `.env.example` to `.env.local`, fill in the keys, and run `supabase/schema.sql`, `supabase/records.sql` and `supabase/limits.sql`, in that order, once in the Supabase SQL Editor. Make the first admin login with `npm run create-admin`.
 
 | Command | What it does |
 | --- | --- |
@@ -64,7 +64,6 @@ See [web/README.md](web/README.md) for which file to edit for each kind of chang
 ## Before launch
 
 - [ ] Verify a domain in Resend and set `EMAIL_FROM` to an address on it
-- [ ] Add spam protection and rate limiting to the forms
 - [ ] Replace the placeholder email and address
 - [ ] Confirm the prices, which are samples
 - [ ] Replace the sample reviews and the partner and award logo placeholders

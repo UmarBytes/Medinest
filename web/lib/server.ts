@@ -1,7 +1,11 @@
 /** Server only: used by app/api. Reads the secret keys from .env.local. */
+import { allowed, TOO_MANY_FORMS } from "./limits";
+
 type Row = Record<string, string | string[]>;
 
 export class BadInput extends Error {}
+/** People never see this field, so only a program fills it in. See components/trap.tsx. */
+export function noTrap(v: unknown) { if (v) throw new BadInput(); }
 
 export function text(v: unknown, max: number, required = true) {
   const s = typeof v === "string" ? v.trim() : "";
@@ -14,12 +18,12 @@ export function list(v: unknown) {
 }
 export function email(v: unknown) {
   const s = text(v, 254);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) throw new BadInput();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) throw new BadInput("Enter an email such as name@example.com.");
   return s;
 }
 export function phone(v: unknown) {
   const s = text(v, 30);
-  if (!/^\+?[\d\s()-]+$/.test(s) || !/^\d{7,15}$/.test(s.replace(/\D/g, ""))) throw new BadInput();
+  if (!/^\+?[\d\s()-]+$/.test(s) || !/^\d{7,15}$/.test(s.replace(/\D/g, ""))) throw new BadInput("Enter a phone number with 7 to 15 digits.");
   return s;
 }
 
@@ -60,10 +64,12 @@ export async function handleForm(req: Request, table: string, subject: string, r
   try {
     const body: unknown = await req.json();
     if (!body || typeof body !== "object") throw new BadInput();
+    noTrap((body as Record<string, unknown>).trap);
     row = read(body as Record<string, unknown>);
-  } catch {
-    return Response.json({ error: "Check the form and try again." }, { status: 400 });
+  } catch (e) {
+    return Response.json({ error: (e instanceof BadInput && e.message) || "Check the form and try again." }, { status: 400 });
   }
+  if (!(await allowed("form", req.headers))) return Response.json({ error: TOO_MANY_FORMS }, { status: 429 });
   try {
     if (await save(table, row)) await notify(subject, row).catch((e) => console.error("Saved, but the email failed:", e instanceof Error ? e.message : e));
     return Response.json({ ok: true });

@@ -1,9 +1,10 @@
 "use server";
 import { randomInt } from "node:crypto";
 import { refresh } from "next/cache";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { bloodGroups, staffRoles, type Patient, type Profile, type Result, type Role } from "./records";
+import { allowed } from "./limits";
 import { env } from "./server";
 import { accessToken, db, me, requireUser, rows } from "./session";
 import { ACCESS, authUrl, cookieOptions, getTokens, REFRESH } from "./tokens";
@@ -68,7 +69,9 @@ async function createLogin(p: { role: Role; name: string; email: string; phone: 
 
 export async function login(_: Result, f: FormData): Promise<Result> {
   return run(async () => {
-    const t = await getTokens("password", { email: getEmail(f), password: get(f, "password", "Password", 200) });
+    const email = getEmail(f), password = get(f, "password", "Password", 200);
+    if (!(await allowed("login", await headers(), email))) throw new Problem("Too many tries. Please wait 15 minutes, then try again.");
+    const t = await getTokens("password", { email, password });
     if (!t) throw new Problem("The email or password is not right.");
     const c = await cookies();
     c.set(ACCESS, t.access_token, cookieOptions); c.set(REFRESH, t.refresh_token, cookieOptions);

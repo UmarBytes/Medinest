@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { privateLink, removePrivate, uploadPrivate } from "@/lib/cloudinary";
 import { roles } from "@/lib/content";
-import { BadInput, email, notify, phone, save, text } from "@/lib/server";
+import { allowed, TOO_MANY_FORMS } from "@/lib/limits";
+import { BadInput, email, noTrap, notify, phone, save, text } from "@/lib/server";
 import { extension, fileProblem, MAX_TOTAL_MB } from "@/lib/uploads";
 
 export const maxDuration = 60;
@@ -21,6 +22,7 @@ export async function POST(req: Request) {
   let row: Record<string, string | string[]>, files: File[];
   try {
     const f = await req.formData();
+    noTrap(f.get("leave_empty"));
     const pick = (k: string) => f.getAll(k).filter((x): x is File => x instanceof File && x.size > 0);
     const [cv] = pick("cv"), docs = pick("documents"), problem = fileProblem(cv, docs);
     if (problem) throw new BadInput(problem);
@@ -32,6 +34,7 @@ export async function POST(req: Request) {
   } catch (e) {
     return fail((e instanceof BadInput && e.message) || "Check your details and try again.", 400);
   }
+  if (!(await allowed("form", req.headers))) return fail(TOO_MANY_FORMS, 429);
 
   const folder = `medinest/applications/${randomUUID()}`;
   const ids = files.map((f, i) => `${folder}/${i + 1}-${safeName(f.name)}`);

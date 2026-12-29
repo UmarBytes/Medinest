@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { submitApplication } from "@/lib/api";
+import { Trap } from "./trap";
 import { CV_TYPES, DOC_TYPES, fileProblem, MAX_DOCS, MAX_TOTAL_MB } from "@/lib/uploads";
 
 export function ApplyForm({ role, name }: { role: string; name: string }) {
@@ -35,6 +36,7 @@ export function ApplyForm({ role, name }: { role: string; name: string }) {
       <label className={lab}>CV<input required name="cv" type="file" accept={CV_TYPES.join()} className={file} /><span className={hint}>PDF or Word</span></label>
       <label className={lab}>Certificates and other documents (optional)<input name="documents" type="file" multiple accept={DOC_TYPES.join()} className={file} /><span className={hint}>Up to {MAX_DOCS} files: PDF, Word, Excel, JPG or PNG</span></label>
       <p className="text-sm sm:col-span-2">All files together can be up to {MAX_TOTAL_MB} MB. We use your details only to review your application, under our <Link href="/policies" className="text-link underline">data protection policy</Link>.</p>
+      <Trap />
       {error && <p role="alert" className="text-red-700 sm:col-span-2">{error}</p>}
       <button className="btn justify-self-start disabled:opacity-60 sm:col-span-2" disabled={state === "busy"}>{state === "busy" ? "Sending files..." : `Apply as a ${name}`}</button>
     </form>

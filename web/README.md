@@ -19,6 +19,7 @@ Next.js + TypeScript + Tailwind CSS.
 | Job application files: allowed types and size | `lib/uploads.ts`, `lib/cloudinary.ts` |
 | Database tables | `supabase/schema.sql` |
 | Patient records: tables and who can see what | `supabase/records.sql` |
+| Limits on forms and password tries | `lib/limits.ts`, `supabase/limits.sql` |
 | Login and panels | `app/login`, `app/portal`, `lib/actions.ts`, `lib/session.ts`, `proxy.ts` |
 | Keys (copy `.env.example` to `.env.local`) | `.env.local` |
 

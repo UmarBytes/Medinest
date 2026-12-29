@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { FaApple, FaGooglePlay } from "react-icons/fa6";
 import { Clock, IdCard, Smartphone, Star, X, QrCode } from "lucide-react";
 import { submitEnquiry } from "@/lib/api";
+import { Trap } from "./trap";
 import { site } from "@/lib/site";
 import { reviews } from "@/lib/content";
 
@@ -86,6 +87,7 @@ export function EnquiryForm({ interest }: { interest?: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "busy" | "done" | "fail">("idle");
   const [name, setName] = useState("");
+  const [why, setWhy] = useState("");
   const [key] = useState(() => Date.now().toString(36) + Math.random().toString(36).slice(2)); // sent with retries so one enquiry is saved once
   const done = useRef<HTMLDivElement>(null);
   useEffect(() => { if (state === "done") done.current?.focus(); }, [state]);
@@ -107,9 +109,9 @@ export function EnquiryForm({ interest }: { interest?: string }) {
     if (first) { form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus(); return; }
     setState("busy");
     try {
-      await submitEnquiry({ requestKey: key, firstName: v("firstName"), lastName: v("lastName"), email: v("email"), phone: v("phone"), reason: v("reason"), interests: f.getAll("interests").map(String), callback: f.getAll("callback").map(String), sourcePage: location.pathname });
+      await submitEnquiry({ requestKey: key, firstName: v("firstName"), lastName: v("lastName"), email: v("email"), phone: v("phone"), reason: v("reason"), interests: f.getAll("interests").map(String), callback: f.getAll("callback").map(String), sourcePage: location.pathname, trap: v("leave_empty") });
       setName(v("firstName")); setState("done");
-    } catch { setState("fail"); }
+    } catch (x) { setWhy(x instanceof Error ? x.message : ""); setState("fail"); }
   }
   if (state === "done") return (
     <div ref={done} tabIndex={-1} role="status" className="px-6 py-14 text-center outline-none">
@@ -141,7 +143,8 @@ export function EnquiryForm({ interest }: { interest?: string }) {
         {boxes("callback", "When is a good time to call you?", windows)}
       </div>
       <p className="mt-6 text-sm">By submitting this form you agree to be contacted about your enquiry under our <Link href="/policies" className="text-link underline">data protection policy</Link>.</p>
-      {state === "fail" && <p role="alert" className="mt-4 text-red-700">Your request could not be sent. Your answers are still here, so please try again.</p>}
+      {state === "fail" && <p role="alert" className="mt-4 text-red-700">{why || "Your request could not be sent. Your answers are still here, so please try again."}</p>}
+      <Trap />
       <button className="btn mt-6 disabled:opacity-60" disabled={state === "busy"}>{state === "busy" ? "Sending..." : "Get Care Now"}</button>
     </form>
   );
