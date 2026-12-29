@@ -55,7 +55,7 @@ See [web/README.md](web/README.md) for which file to edit for each kind of chang
 
 - [ ] Verify a domain in Resend and set `EMAIL_FROM` to an address on it
 - [ ] Add spam protection and rate limiting to the forms
-- [ ] Replace the placeholder phone, email and address
+- [ ] Replace the placeholder email and address
 - [ ] Confirm the prices, which are samples
 - [ ] Replace the sample reviews and the partner and award logo placeholders
 - [ ] Write and approve the policies

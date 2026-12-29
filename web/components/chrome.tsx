@@ -6,7 +6,7 @@ import { BookOpen, Brain, Building2, ChevronDown, HandHeart, HeartPulse, Lightbu
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import { GetCareButton, Logo, useGetCare } from "./ui";
 import { RolePortrait } from "./art";
-import { site } from "@/lib/site";
+import { site, telHref } from "@/lib/site";
 import { roles } from "@/lib/content";
 import { healthArticles, resourceArticles } from "@/lib/articles";
 import { getService } from "@/lib/services";
@@ -79,7 +79,7 @@ export function Header() {
         <div className="flex h-[71px] items-center justify-between border-b border-white/40">
           <Link href="/" aria-label={`${site.name} home`}><Logo /></Link>
           <div className="flex items-center gap-2.5 text-sm">
-            <a href={site.phoneHref} className="flex h-10 items-center gap-2 rounded-full border border-white px-5 font-bold"><Phone size={18} className="fill-white" />{site.phone}</a>
+            <a href={telHref(site.phones[0])} className="flex h-10 items-center gap-2 rounded-full border border-white px-5 font-bold"><Phone size={18} className="fill-white" />{site.phones[0]}</a>
             <GetCareButton className="h-10 rounded-full bg-white px-5 font-medium text-link hover:bg-mint" />
             <div className="relative ml-2" onPointerEnter={hover("city")} onPointerLeave={hover(null)}>
               <button aria-expanded={open === "city"} aria-label={`Location: ${site.city}`} onClick={() => setOpen("city")} className="flex items-center gap-3 p-1"><Flag /><ChevronDown size={12} strokeWidth={4} /></button>
@@ -99,7 +99,7 @@ export function Header() {
       <div className="flex h-[54px] items-center justify-between px-4 lg:hidden">
         <button aria-label={drawer ? "Close menu" : "Open menu"} aria-expanded={drawer} onClick={() => setDrawer(!drawer)} className="p-2">{drawer ? <X /> : <Menu />}</button>
         <Link href="/" aria-label={`${site.name} home`} className="scale-[.85]"><Logo /></Link>
-        <a href={site.phoneHref} className="flex items-center gap-1.5 rounded-full bg-sun px-3 py-1.5 text-xs font-bold text-black"><Phone size={15} className="fill-black" />Call us</a>
+        <a href={telHref(site.phones[0])} className="flex items-center gap-1.5 rounded-full bg-sun px-3 py-1.5 text-xs font-bold text-black"><Phone size={15} className="fill-black" />Call us</a>
       </div>
       {drawer && <nav aria-label="Mobile" className="absolute inset-x-0 top-full max-h-[calc(100dvh-54px)] overflow-y-auto bg-white p-5 text-navy shadow-card lg:hidden">
         {nav.map((it) => <details key={it.label} name="m" className="group border-b border-neutral-200"><summary className="flex list-none items-center justify-between py-4 font-semibold">{it.label}<ChevronDown size={18} className="group-open:rotate-180" /></summary>
@@ -124,6 +124,7 @@ export function Footer() {
   return (
     <footer className="bg-mist"><div className="wrap"><div className="grid gap-9 border-t border-neutral-300 pt-10 md:grid-cols-[1.5fr_repeat(5,1fr)]">
       <div><Link href="/" aria-label={`${site.name} home`} className="inline-block"><Logo dark /></Link><p className="mt-6 flex max-w-60 gap-3 text-sm text-soft"><Mail size={20} className="shrink-0" />{site.address}</p>
+        <div className="mt-4 flex gap-3 text-sm text-soft"><Phone size={20} className="shrink-0" /><ul className="space-y-1.5">{site.phones.map((p) => <li key={p}><a href={telHref(p)} className="hover:text-link">{p}</a></li>)}</ul></div>
         {/* Add profile URLs here once the accounts exist. */}
         <div className="mt-10 flex gap-6 text-neutral-400" aria-hidden><FaFacebookF size={20} /><FaInstagram size={20} /><FaLinkedinIn size={20} /></div></div>
       {foot.map(([t, ls]) => <div key={t}><p className="mb-2 text-[13px] font-bold uppercase">{t}</p><ul className="space-y-2 text-[15px]">{ls.map(([n, h]) => <li key={n}><Link href={h} className="hover:text-link">{n}</Link></li>)}</ul></div>)}

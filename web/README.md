@@ -20,5 +20,5 @@ Next.js + TypeScript + Tailwind CSS.
 | Database tables | `supabase/schema.sql` |
 | Keys (copy `.env.example` to `.env.local`) | `.env.local` |
 
-Before launch: replace the placeholder phone, email, address, partner and award logos, sample reviews,
+Before launch: replace the placeholder email, address, partner and award logos, sample reviews,
 sample rates and draft policies, and have the health content checked by a clinician.
