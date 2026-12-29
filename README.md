@@ -66,6 +66,7 @@ See [web/README.md](web/README.md) for which file to edit for each kind of chang
 - [ ] Verify a domain in Resend and set `EMAIL_FROM` to an address on it
 - [ ] Replace the placeholder email and address
 - [ ] Confirm the prices, which are samples
+- [ ] Remove `X-Robots-Tag` in `web/next.config.ts`, which hides the site from search engines
 - [ ] Replace the sample reviews and the partner and award logo placeholders
 - [ ] Write and approve the policies
 - [ ] Have the health content reviewed by a clinician
