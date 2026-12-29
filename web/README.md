@@ -1,4 +1,4 @@
-# MediNest web (UI only)
+# MediNest web
 
 Next.js + TypeScript + Tailwind CSS.
 
@@ -15,7 +15,9 @@ Next.js + TypeScript + Tailwind CSS.
 | Health and resource articles | `lib/articles.ts` |
 | Roles, courses, reviews (samples), FAQs | `lib/content.ts` |
 | Illustrations | `components/art.tsx` |
-| Backend calls | `lib/api.ts` |
+| Website forms: saving and email | `app/api`, `lib/server.ts` |
+| Database tables | `supabase/schema.sql` |
+| Keys (copy `.env.example` to `.env.local`) | `.env.local` |
 
 Before launch: replace the placeholder phone, email, address, partner and award logos, sample reviews,
 sample rates and draft policies, and have the health content checked by a clinician.

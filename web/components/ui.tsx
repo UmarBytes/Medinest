@@ -86,7 +86,7 @@ export function EnquiryForm({ interest }: { interest?: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "busy" | "done" | "fail">("idle");
   const [name, setName] = useState("");
-  const [key] = useState(() => Math.random().toString(36).slice(2)); // sent with retries so one enquiry is saved once
+  const [key] = useState(() => Date.now().toString(36) + Math.random().toString(36).slice(2)); // sent with retries so one enquiry is saved once
   const done = useRef<HTMLDivElement>(null);
   useEffect(() => { if (state === "done") done.current?.focus(); }, [state]);
 
@@ -114,8 +114,7 @@ export function EnquiryForm({ interest }: { interest?: string }) {
   if (state === "done") return (
     <div ref={done} tabIndex={-1} role="status" className="px-6 py-14 text-center outline-none">
       <h3 className="text-2xl font-bold">Thank you, {name}</h3>
-      <p className="mx-auto mt-3 max-w-lg">This is what families will see once their callback request is saved. A callback does not book a visit or create a charge.</p>
-      <p className="mx-auto mt-4 max-w-lg rounded-lg bg-chip p-3 text-sm text-navy">Preview only: your details were not sent or stored, because the backend is not connected yet.</p>
+      <p className="mx-auto mt-3 max-w-lg">Your request is saved, and a Care Advisor will call you back. A callback does not book a visit or create a charge.</p>
     </div>
   );
   const err = (k: string) => errors[k] && <span id={`e-${k}`} className="mt-1 block text-sm font-normal text-red-700">{errors[k]}</span>;

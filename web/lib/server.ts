@@ -1,0 +1,74 @@
+/** Server only: used by app/api. Reads the secret keys from .env.local. */
+type Row = Record<string, string | string[]>;
+
+export class BadInput extends Error {}
+
+export function text(v: unknown, max: number, required = true) {
+  const s = typeof v === "string" ? v.trim() : "";
+  if ((required && !s) || s.length > max) throw new BadInput();
+  return s;
+}
+export function list(v: unknown) {
+  if (!Array.isArray(v) || !v.length || v.length > 10) throw new BadInput();
+  return v.map((x) => text(x, 60));
+}
+export function email(v: unknown) {
+  const s = text(v, 254);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) throw new BadInput();
+  return s;
+}
+export function phone(v: unknown) {
+  const s = text(v, 30);
+  if (!/^\+?[\d\s()-]+$/.test(s) || !/^\d{7,15}$/.test(s.replace(/\D/g, ""))) throw new BadInput();
+  return s;
+}
+
+function env(name: string) {
+  const v = process.env[name];
+  if (!v) throw new Error(`${name} is not set in .env.local`);
+  return v;
+}
+
+/** Returns false when this request_key was already saved. */
+async function save(table: string, row: Row) {
+  const r = await fetch(`${env("SUPABASE_URL").replace(/\/+$/, "")}/rest/v1/${table}?on_conflict=request_key&select=id`, {
+    method: "POST",
+    headers: { apikey: env("SUPABASE_SECRET_KEY"), "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=representation" },
+    body: JSON.stringify(row),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!r.ok) throw new Error(`Supabase answered ${r.status} for ${table}`);
+  return ((await r.json()) as unknown[]).length > 0;
+}
+
+async function notify(subject: string, row: Row) {
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: env("EMAIL_FROM"), to: env("ENQUIRY_TO"), reply_to: row.email, subject,
+      text: Object.entries(row).filter(([k]) => k !== "request_key").map(([k, v]) => `${k.replace(/_/g, " ")}: ${Array.isArray(v) ? v.join(", ") : v}`).join("\n"),
+    }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!r.ok) throw new Error(`Resend answered ${r.status}`);
+}
+
+/** Saves the form, then emails the team. A failed email never loses a saved request. */
+export async function handleForm(req: Request, table: string, subject: string, read: (b: Record<string, unknown>) => Row) {
+  let row: Row;
+  try {
+    const body: unknown = await req.json();
+    if (!body || typeof body !== "object") throw new BadInput();
+    row = read(body as Record<string, unknown>);
+  } catch {
+    return Response.json({ error: "Check the form and try again." }, { status: 400 });
+  }
+  try {
+    if (await save(table, row)) await notify(subject, row).catch((e) => console.error("Saved, but the email failed:", e instanceof Error ? e.message : e));
+    return Response.json({ ok: true });
+  } catch (e) {
+    console.error("Form not saved:", e instanceof Error ? e.message : e);
+    return Response.json({ error: "Not saved." }, { status: 503 });
+  }
+}

@@ -2,7 +2,7 @@
 
 Older people and women in Lahore often struggle to get trusted, qualified care at home, especially when illness, surgery or childbirth makes visiting a clinic difficult.
 
-MediNest is a website for arranging home care, nursing and therapy. This repository contains the **front end only**: no backend, login or payments are connected yet.
+MediNest is a website for arranging home care, nursing and therapy. The enquiry and partner forms save to Supabase and email the team through Resend. Login, payments and file uploads are not built yet.
 
 ## Pages
 
@@ -14,7 +14,7 @@ MediNest is a website for arranging home care, nursing and therapy. This reposit
 - **Health and Resources:** 33 articles with category filters
 - **About, Care Pros, App, Reviews, Partners, Contact, Help and Policies**
 
-The "Get Care Now" enquiry form opens from any page and checks its fields, but does not send or store anything yet. Layouts adapt to mobile, tablet and desktop.
+The "Get Care Now" enquiry form opens from any page. Layouts adapt to mobile, tablet and desktop.
 
 ## Tech stack
 
@@ -31,7 +31,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. For the forms to work, copy `.env.example` to `.env.local`, fill in the keys, and run `supabase/schema.sql` once in the Supabase SQL Editor.
 
 | Command | What it does |
 | --- | --- |
@@ -53,7 +53,8 @@ See [web/README.md](web/README.md) for which file to edit for each kind of chang
 
 ## Before launch
 
-- [ ] Connect the backend in `web/lib/api.ts`
+- [ ] Verify a domain in Resend and set `EMAIL_FROM` to an address on it
+- [ ] Add spam protection and rate limiting to the forms
 - [ ] Replace the placeholder phone, email and address
 - [ ] Confirm the prices, which are samples
 - [ ] Replace the sample reviews and the partner and award logo placeholders

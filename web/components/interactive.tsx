@@ -90,10 +90,11 @@ export function PhoneFrame({ title, eyebrow, children, className = "mx-auto" }: 
   return <div className={`w-[258px] overflow-hidden rounded-[30px] border-[9px] border-white bg-mist shadow-card ${className}`}><div className="mx-auto mb-2 flex h-5 w-28 items-center justify-center gap-2 rounded-b-xl bg-white"><span className="size-1.5 rounded-full bg-neutral-300" /><span className="h-1 w-8 rounded bg-neutral-300" /></div><div className="px-4 pb-2.5"><p className="text-[10px] text-soft">{eyebrow}</p><p className="text-sm font-semibold text-navy">{title}</p></div>{children}</div>;
 }
 export function PartnerForm() {
+  const [key] = useState(() => Date.now().toString(36) + Math.random().toString(36).slice(2)); // a retried request is saved once
   const [st, setSt] = useState<"idle" | "busy" | "done" | "fail">("idle");
-  if (st === "done") return <p role="status" className="card p-8 text-navy"><b>Thank you.</b> Partners will see this once their request is saved. This is a preview, so nothing was sent.</p>;
+  if (st === "done") return <p role="status" className="card p-8 text-navy"><b>Thank you.</b> Your request is saved, and our team will contact you.</p>;
   return (
-    <form className="card grid gap-4 p-7 sm:grid-cols-2" onSubmit={async (e) => { e.preventDefault(); if (st === "busy") return; const f = new FormData(e.currentTarget); const v = (k: string) => String(f.get(k)); setSt("busy"); try { await submitPartnerRequest({ name: v("name"), organisation: v("organisation"), email: v("email"), phone: v("phone") }); setSt("done"); } catch { setSt("fail"); } }}>
+    <form className="card grid gap-4 p-7 sm:grid-cols-2" onSubmit={async (e) => { e.preventDefault(); if (st === "busy") return; const f = new FormData(e.currentTarget); const v = (k: string) => String(f.get(k)); setSt("busy"); try { await submitPartnerRequest({ requestKey: key, name: v("name"), organisation: v("organisation"), email: v("email"), phone: v("phone") }); setSt("done"); } catch { setSt("fail"); } }}>
       {[["name", "Your name", "text", "name"], ["organisation", "Organisation", "text", "organization"], ["email", "Work email", "email", "email"], ["phone", "Phone", "tel", "tel"]].map(([n, l, t, a]) => <label key={n} className="font-semibold">{l}<input required name={n} type={t} autoComplete={a} className="field" /></label>)}
       {st === "fail" && <p role="alert" className="text-red-700 sm:col-span-2">Your request could not be sent. Please try again.</p>}
       <button className="btn justify-self-start sm:col-span-2" disabled={st === "busy"}>{st === "busy" ? "Sending..." : "Request case study"}</button>
