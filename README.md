@@ -24,7 +24,7 @@ The "Get Care Now" enquiry form opens from any page. Layouts adapt to mobile, ta
 | Nurse, caregiver, therapist, doctor | Patients they have a visit with, and those patients' full history | Findings and advice for their own scheduled visits |
 | Patient | Their own details, last visit and history | Only their password |
 
-The database enforces these rules (`web/supabase/records.sql`). Only an admin can create logins. Records cannot be deleted through the website.
+The database enforces these rules (`web/supabase/records.sql`). Only an admin can create logins. Patients and care staff can also use Google with the email the admin added; admins use a password. The Google button appears once Google is switched on in Supabase (Authentication > Sign In / Providers) and `<site address>/auth/callback` is in its redirect URLs. Records cannot be deleted through the website.
 
 ## Tech stack
 

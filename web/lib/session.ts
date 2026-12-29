@@ -25,9 +25,12 @@ export async function rows<T>(path: string): Promise<T[]> { return (await db(pat
 export async function count(path: string) { return Number((await db(`${path}&select=id&limit=1`, { count: true })).headers.get("content-range")?.split("/")[1] ?? 0); }
 
 export const me = cache(async (): Promise<Profile | null> => {
-  const id = readToken(await accessToken()).sub;
+  const { sub: id, amr } = readToken(await accessToken());
   if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return null;
-  return (await rows<Profile>(`profiles?id=eq.${id}`)).find((p) => p.id === id && p.active) ?? null;
+  const p = (await rows<Profile>(`profiles?id=eq.${id}`)).find((x) => x.id === id && x.active); // Supabase has now checked the token
+  if (!p) return null;
+  const google = Array.isArray(amr) && amr.some((a) => a.method === "oauth");
+  return { ...p, must_change_password: p.must_change_password && !google }; // no password was used, so none to replace
 });
 
 /** Every portal page and form starts here. */
