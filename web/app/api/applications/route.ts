@@ -7,7 +7,7 @@ import { extension, fileProblem, MAX_TOTAL_MB } from "@/lib/uploads";
 
 export const maxDuration = 60;  
 const LINK_DAYS = 7;
-
+ 
 /** The first bytes must match the file name, so a renamed program is refused. */
 const starts: Record<string, string> = { ".pdf": "25504446", ".doc": "d0cf11e0", ".xls": "d0cf11e0", ".docx": "504b0304", ".xlsx": "504b0304", ".jpg": "ffd8ff", ".jpeg": "ffd8ff", ".png": "89504e47" };
 async function checkContent(f: File) {
